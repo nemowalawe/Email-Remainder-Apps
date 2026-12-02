@@ -20,7 +20,7 @@ function App() {
     q: debouncedSearch || undefined,
     status: statusFilter || undefined,
     page,
-    limit: 10,
+    limit: 3,
   });
 
   const createMutation = useCreateReminder();
@@ -159,7 +159,7 @@ function App() {
               {/* Row counter info */}
               {data && data.total > 0 && (
                 <div className="mt-4 text-center text-xs text-zinc-400 tabular-nums">
-                  Menampilkan {((page - 1) * 10) + 1} – {Math.min(page * 10, data.total)} dari {data.total} reminder
+                  Menampilkan {((page - 1) * 3) + 1} – {Math.min(page * 3, data.total)} dari {data.total} reminder
                 </div>
               )}
             </div>
