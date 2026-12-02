@@ -1,5 +1,5 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { reminderApi, SearchParams, CreateReminderInput } from '../lib/api';
+import { reminderApi, SearchParams, CreateReminderInput, UpdateReminderInput } from '../lib/api';
 import toast from 'react-hot-toast';
 
 export function useReminders(params: SearchParams = {}) {
@@ -36,6 +36,22 @@ export function useDeleteReminder() {
     },
     onError: (error: Error) => {
       toast.error(error.message || 'Gagal menghapus reminder');
+    },
+  });
+}
+
+export function useUpdateReminder() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: ({ id, data }: { id: string; data: UpdateReminderInput }) => 
+      reminderApi.update(id, data),
+    onSuccess: (result) => {
+      queryClient.invalidateQueries({ queryKey: ['reminders'] });
+      toast.success(result.message);
+    },
+    onError: (error: Error) => {
+      toast.error(error.message || 'Gagal memperbarui reminder');
     },
   });
 }

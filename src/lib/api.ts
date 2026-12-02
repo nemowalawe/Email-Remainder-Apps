@@ -59,6 +59,21 @@ export interface CreateReminderInput {
   };
 }
 
+export interface UpdateReminderInput {
+  documentNumber?: string;
+  title?: string;
+  vendorName?: string;
+  vendorEmail?: string;
+  deadline?: string;
+  message?: string;
+  scheduledAt?: string;
+  recurrence?: {
+    type: 'none' | 'daily' | 'weekly' | 'days';
+    daysOfWeek?: number[];
+    time?: string;
+  };
+}
+
 export interface SearchParams {
   q?: string;
   status?: string;
@@ -98,6 +113,13 @@ export const reminderApi = {
   delete: async (id: string): Promise<{ success: boolean; message: string }> => {
     return fetchApi(`/reminders/${id}`, {
       method: 'DELETE',
+    });
+  },
+
+  update: async (id: string, data: UpdateReminderInput): Promise<{ data: Reminder; message: string }> => {
+    return fetchApi(`/reminders/${id}`, {
+      method: 'PATCH',
+      body: JSON.stringify(data),
     });
   },
 };

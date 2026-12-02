@@ -4,8 +4,9 @@ import { ReminderList } from './components/ReminderList';
 import { SearchBar } from './components/SearchBar';
 import { Pagination } from './components/Pagination';
 import { TestEmailCard } from './components/TestEmailCard';
-import { useReminders, useCreateReminder, useDeleteReminder } from './hooks/useReminders';
+import { useReminders, useCreateReminder, useDeleteReminder, useUpdateReminder } from './hooks/useReminders';
 import { useDebounce } from './hooks/useDebounce';
+import { UpdateReminderInput } from './lib/api';
 import { BrandMarkIcon, FileTextIcon, ClockIcon, CheckCircleIcon } from './components/icons';
 
 function App() {
@@ -24,6 +25,7 @@ function App() {
 
   const createMutation = useCreateReminder();
   const deleteMutation = useDeleteReminder();
+  const updateMutation = useUpdateReminder();
 
   // Reset page when search/filter changes
   useEffect(() => {
@@ -36,6 +38,10 @@ function App() {
 
   const handleDelete = async (id: string) => {
     await deleteMutation.mutateAsync(id);
+  };
+
+  const handleUpdate = async (id: string, data: UpdateReminderInput) => {
+    await updateMutation.mutateAsync({ id, data });
   };
 
   const totalCount = data?.total ?? 0;
@@ -137,6 +143,7 @@ function App() {
               <ReminderList
                 reminders={data?.data || []}
                 onDelete={handleDelete}
+                onEdit={handleUpdate}
                 isLoading={isLoading}
               />
 
